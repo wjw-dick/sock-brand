@@ -1,0 +1,18 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">还没有收藏</view>
+    <view style="margin-bottom: 26rpx">在商品详情点击「收藏」即可保存</view>
+    <view class="btn btn-ghost" bindtap="goShopping" style="width: 240rpx; margin: 0 auto">去逛逛</view>
+  </view>
+
+  <view class="card favorite" wx:for="{{list}}" wx:key="id">
+    <image class="thumb" src="{{item.image}}" mode="aspectFill" data-spuId="{{item.spuId}}" bindtap="goDetail" />
+    <view class="info" data-spuId="{{item.spuId}}" bindtap="goDetail">
+      <view style="font-size: 26rpx">{{item.name}}</view>
+      <view class="small muted" style="margin: 6rpx 0">{{item.spuNo}}</view>
+      <view class="price" style="font-size: 30rpx"><text class="unit">¥</text>{{item.price}}</view>
+    </view>
+    <view class="small muted" data-spuId="{{item.spuId}}" bindtap="remove">移除</view>
+  </view>
+</view>

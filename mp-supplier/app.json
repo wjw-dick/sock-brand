@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/po/list",
+    "pages/po/detail",
+    "pages/reconciliation/reconciliation",
+    "pages/settlement/settlement",
+    "pages/qualification/qualification"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF6F0",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "孔雀鸟供应",
+    "backgroundColor": "#FAF6F0",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

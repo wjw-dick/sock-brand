@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card">
+    <view class="field-label">售后原因</view>
+    <view class="chips">
+      <view wx:for="{{reasons}}" wx:key="value" class="chip {{selected === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="choose">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">问题描述</view>
+    <textarea class="input" style="height: 220rpx; padding: 20rpx" maxlength="300" placeholder="请描述具体问题，便于客服快速处理" value="{{desc}}" bindinput="onDesc"></textarea>
+    <view class="small muted" style="margin-top: 12rpx">可附上实物照片与吊牌信息，客服会在 24 小时内联系。</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted" style="line-height: 1.9">
+      售后规则：7 天无理由退换需不影响二次销售；质量问题由品牌承担来回运费；色差以国家标准与详情页说明为参考。
+    </view>
+  </view>
+
+  <view class="btn btn-primary btn-block" bindtap="submit" style="margin-top: 26rpx">{{submitting ? '提交中…' : '提交售后申请'}}</view>
+</view>

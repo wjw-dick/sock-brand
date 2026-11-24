@@ -1,0 +1,3 @@
+.chips .chip {
+  margin-bottom: 14rpx;
+}

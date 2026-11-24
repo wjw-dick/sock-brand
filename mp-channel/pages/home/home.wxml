@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="between" style="padding: 10rpx 0 22rpx">
+    <view>
+      <view class="serif title">渠道工作台</view>
+      <view class="sub">{{user.nickname || '渠道伙伴'}} · {{level.levelName || '合作伙伴'}}</view>
+    </view>
+    <view class="tag tag-warm" bindtap="logout">退出</view>
+  </view>
+
+  <view class="hero-card">
+    <view class="between">
+      <view class="small" style="opacity: 0.7">可用授信额度（元）</view>
+      <view class="tag tag-dark">{{distributor.status === 'active' ? '正常' : distributor.status}}</view>
+    </view>
+    <view class="serif" style="font-size: 62rpx; margin: 10rpx 0 4rpx">{{availableCredit}}</view>
+    <view class="small" style="opacity: 0.66">授信总额 ¥{{creditLimit}}</view>
+
+    <view class="row" style="margin-top: 26rpx; gap: 40rpx">
+      <view>
+        <view class="small" style="opacity: 0.6">待结算</view>
+        <view class="serif" style="font-size: 32rpx">¥{{commission.pending}}</view>
+      </view>
+      <view>
+        <view class="small" style="opacity: 0.6">可提现</view>
+        <view class="serif" style="font-size: 32rpx">¥{{commission.withdrawable}}</view>
+      </view>
+      <view>
+        <view class="small" style="opacity: 0.6">已结算</view>
+        <view class="serif" style="font-size: 32rpx">¥{{commission.settled}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card invite">
+    <view style="flex: 1">
+      <view class="small muted">专属邀请码</view>
+      <view class="serif" style="font-size: 40rpx; letter-spacing: 3rpx">{{inviteCode || '—'}}</view>
+      <view class="small muted" style="margin-top: 4rpx">佣金比例 {{level.commissionRate ? level.commissionRate * 100 : 0}}% · 折扣 {{level.discount || '—'}}</view>
+    </view>
+    <image wx:if="{{qrcodeUrl}}" src="{{qrcodeUrl}}" mode="aspectFit" style="width: 150rpx; height: 150rpx" bindtap="previewQr" />
+    <view class="btn btn-ghost btn-sm" bindtap="copyInvite">复制</view>
+  </view>
+
+  <view class="card">
+    <view class="entry-grid">
+      <view class="entry" data-page="/pages/products/products" bindtap="go">
+        <view class="ico blue">选</view>
+        <view>选款</view>
+      </view>
+      <view class="entry" data-page="/pages/order/create" bindtap="go">
+        <view class="ico">报</view>
+        <view>代发报单</view>
+      </view>
+      <view class="entry" data-page="/pages/order/list" bindtap="go">
+        <view class="ico">单</view>
+        <view>订单</view>
+      </view>
+      <view class="entry" data-page="/pages/commission/commission" bindtap="go">
+        <view class="ico">佣</view>
+        <view>佣金</view>
+      </view>
+      <view class="entry" data-page="/pages/settlement/settlement" bindtap="go">
+        <view class="ico">结</view>
+        <view>结算对账</view>
+      </view>
+      <view class="entry" data-page="/pages/withdraw/withdraw" bindtap="go">
+        <view class="ico blue">提</view>
+        <view>提现</view>
+      </view>
+      <view class="entry" data-page="/pages/material/material" bindtap="go">
+        <view class="ico">素</view>
+        <view>素材</view>
+      </view>
+      <view class="entry" data-page="/pages/sub/sub" bindtap="go">
+        <view class="ico">级</view>
+        <view>下级</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice" style="margin-top: 8rpx">
+    代发与零售共享同一实物库存；地址不可达或超出授信额度会被拦截。佣金比例、服务费与账期以合同为准。
+  </view>
+</view>

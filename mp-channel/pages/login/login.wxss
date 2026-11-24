@@ -1,0 +1,20 @@
+.login-head {
+  padding: 20rpx 4rpx 24rpx;
+}
+
+.brand {
+  font-size: 46rpx;
+  letter-spacing: 5rpx;
+}
+
+.login-visual {
+  border-radius: 22rpx;
+  overflow: hidden;
+  height: 320rpx;
+  margin-bottom: 26rpx;
+}
+
+.login-visual image {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 10rpx 0 20rpx">孔雀鸟会员服务协议</view>
+
+  <view class="card">
+    <view class="para">一、会员服务</view>
+    <view class="text">孔雀鸟为注册会员提供商品选购、订单管理、积分与优惠券等权益。会员手机号、地址等敏感信息加密存储，展示时脱敏处理。</view>
+    <view class="para">二、订单与支付</view>
+    <view class="text">订单提交后请在 30 分钟内完成支付。演示环境使用模拟支付接口，不产生真实扣款；正式上线后由微信支付完成扣款与退款。</view>
+    <view class="para">三、退换货</view>
+    <view class="text">自签收之日起 7 天内支持无理由退换（不影响二次销售）；质量问题由品牌承担来回运费。色差问题以国家标准与商品详情页说明为参考。</view>
+    <view class="para">四、积分规则</view>
+    <view class="text">积分可在结算时抵扣，抵扣比例以结算页展示为准；订单退货后积分按规则退回，已使用优惠券按券面规则处理。</view>
+    <view class="para">五、商品标识与合规</view>
+    <view class="text">商品纤维含量、安全类别、执行标准、质量等级以吊牌与详情页标识为准；抗菌、防臭等功效宣称均关联检测报告编号与检测机构。</view>
+    <view class="para">六、隐私与联系</view>
+    <view class="text">我们仅在订单履约、售后与会员服务范围内使用你的信息。客服时间 09:00—21:00，服务电话 400-800-2026。</view>
+  </view>
+
+  <view class="small muted" style="text-align:center;padding: 20rpx 0 40rpx">孔雀鸟袜业 · 从袜机到脚尖</view>
+</view>

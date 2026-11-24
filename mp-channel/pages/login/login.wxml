@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="login-head">
+    <image class="brand-logo" src="../../images/brand-logo.png" mode="heightFix" />
+    <view class="sub">PARTNER · DROP SHIPPING</view>
+  </view>
+
+  <view class="login-visual">
+    <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20socks%20wholesale%20flat%20lay%20with%20kraft%20packaging%2C%20warm%20beige%20studio%2C%20brand%20partnership%20editorial&image_size=landscape_4_3" mode="aspectFill" />
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">渠道账号</view>
+      <input class="input" value="{{account}}" bindinput="onAccount" placeholder="channel" />
+    </view>
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input class="input" password value="{{password}}" bindinput="onPassword" placeholder="123456" />
+    </view>
+    <view class="btn btn-primary btn-block" bindtap="login">{{loading ? '登录中…' : '进入渠道工作台'}}</view>
+    <view class="small muted" style="margin-top: 20rpx; line-height: 1.8">
+      演示账号 channel / 123456。登录后可查看等级、专属价、可用额度、可代发款与佣金结算。
+    </view>
+  </view>
+</view>

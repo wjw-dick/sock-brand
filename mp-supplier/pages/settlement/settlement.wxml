@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 8rpx 0 6rpx">结算与开票</view>
+  <view class="sub" style="margin-bottom: 22rpx">SETTLEMENT · INVOICE</view>
+
+  <view class="notice" style="margin-bottom: 20rpx">
+    结算单基于已确认的对账单生成；发票按结算金额申请，开票资料请保持与营业执照一致。
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取结算单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无结算单</view>
+    <view>对账确认后由总部生成结算单</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.settlementNo}}</view>
+      <view class="tag {{item.status === 'PAID' ? 'tag-success' : 'tag-warm'}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin: 8rpx 0 14rpx">创建 {{item.createdAt}} · 打款 {{item.paidAt}}</view>
+    <view class="between">
+      <view>
+        <view class="small muted">结算金额</view>
+        <view class="price" style="font-size: 36rpx">¥{{item.amount}}</view>
+      </view>
+      <view style="text-align:right">
+        <view class="small muted">开票状态</view>
+        <view style="font-size: 26rpx; margin-top: 4rpx">{{item.invoiceText}}</view>
+      </view>
+    </view>
+    <view class="row" style="justify-content: flex-end; margin-top: 16rpx">
+      <view class="btn btn-ghost btn-sm" wx:if="{{item.invoiceStatus === 'NONE'}}" data-id="{{item.id}}" bindtap="requestInvoice">申请开票</view>
+    </view>
+  </view>
+</view>

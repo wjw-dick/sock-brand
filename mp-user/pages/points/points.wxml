@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="login-card">
+    <view class="small" style="opacity: 0.7">当前积分</view>
+    <view class="serif" style="font-size: 72rpx; margin-top: 8rpx">{{points}}</view>
+    <view class="small" style="opacity: 0.66; margin-top: 8rpx">积分下单可抵扣，100 积分抵 1 元</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="font-size: 30rpx; margin-bottom: 10rpx">积分明细</view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:for="{{logs}}" wx:key="id" class="list-item">
+      <view style="flex:1">
+        <view style="font-size: 26rpx">{{item.remark}}</view>
+        <view class="small muted">{{item.time}}</view>
+      </view>
+      <view class="serif" style="font-size: 32rpx; color: {{item.positive ? '#3e7a5c' : '#b4483c'}}">{{item.positive ? '+' : ''}}{{item.points}}</view>
+    </view>
+    <view wx:if="{{!loading && !logs.length}}" class="empty">暂无积分记录</view>
+  </view>
+</view>

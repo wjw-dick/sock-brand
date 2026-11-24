@@ -1,0 +1,19 @@
+.head-card {
+  background: #26221e;
+  color: #f7efe4;
+  border-radius: 20rpx;
+  padding: 30rpx 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.pick-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #efe6da;
+}
+
+.pick-item:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,143 @@
+server:
+  port: ${SERVER_PORT:8090}
+  servlet:
+    context-path: /
+  tomcat:
+    threads:
+      max: 200
+
+spring:
+  application:
+    name: sock-brand-backend
+  profiles:
+    active: local
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 60MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    table: flyway_schema_history
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      update-strategy: not_null
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:sock-brand-saas-jwt-secret-2026-please-change-in-production-8f2a}
+    expire-hours: 24
+  crypto:
+    key: ${APP_CRYPTO_KEY:sock-brand-aes-key-2026}
+  cache:
+    redis-enabled: ${APP_REDIS_ENABLED:false}
+  mq:
+    enabled: ${APP_MQ_ENABLED:false}
+  storage:
+    local-dir: ${APP_STORAGE_DIR:./data/storage}
+    public-base: ${APP_STORAGE_PUBLIC_BASE:/uploads}
+  demo-mode: true
+  cors-origins: "*"
+  mp:
+    mock: ${APP_MP_MOCK:true}
+    server-base: ${APP_MP_SERVER_BASE:https://demo.sockbrand.com}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: ${APP_REDIS_ENABLED:false}
+    rabbit:
+      enabled: ${APP_MQ_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.sockbrand: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:file:./data/sockbrand;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql:3306/sockbrand?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:sockbrand}
+    password: ${DB_PASSWORD:sockbrand}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-total: 200
+          max-idle: 50
+  rabbitmq:
+    host: ${MQ_HOST:rabbitmq}
+    port: ${MQ_PORT:5672}
+    username: ${MQ_USER:admin}
+    password: ${MQ_PASSWORD:admin123}
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 10
+        retry:
+          enabled: true
+          max-attempts: 3
+
+app:
+  cache:
+    redis-enabled: true
+  mq:
+    enabled: true

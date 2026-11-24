@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/products/products",
+    "pages/order/create",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/commission/commission",
+    "pages/settlement/settlement",
+    "pages/withdraw/withdraw",
+    "pages/material/material",
+    "pages/sub/sub"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF6F0",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "孔雀鸟渠道",
+    "backgroundColor": "#FAF6F0",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

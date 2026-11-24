@@ -1,0 +1,30 @@
+.status-card {
+  background: #26221e;
+  color: #f7efe4;
+  border-radius: 20rpx;
+  padding: 34rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.kv {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #efe6da;
+  font-size: 24rpx;
+}
+
+.kv:last-child {
+  border-bottom: none;
+}
+
+.kv .k {
+  width: 190rpx;
+  color: #8b8177;
+  flex: none;
+}
+
+.kv .v {
+  flex: 1;
+  text-align: right;
+  color: #4f4740;
+}

@@ -1,0 +1,68 @@
+<view class="container">
+  <view wx:if="{{!logged}}" class="login-card">
+    <view class="serif" style="font-size: 40rpx; margin-bottom: 10rpx">登录会员账号</view>
+    <view class="small" style="opacity: 0.72; margin-bottom: 26rpx">同步订单、积分、优惠券与尺码档案</view>
+    <view class="btn btn-soft" bindtap="goLogin" style="width: 260rpx">立即登录</view>
+  </view>
+
+  <view wx:else class="login-card">
+    <view class="row">
+      <image class="avatar" src="{{avatar}}" mode="aspectFill" />
+      <view style="flex: 1; margin-left: 22rpx">
+        <view class="serif" style="font-size: 38rpx">{{profile.nickname || '孔雀鸟会员'}}</view>
+        <view class="small" style="opacity: 0.66">{{profile.phone || ''}} · {{profile.level || 'NORMAL'}}</view>
+      </view>
+      <view class="tag tag-dark">VIP</view>
+    </view>
+    <view class="row" style="margin-top: 30rpx">
+      <view class="stat" bindtap="openEntry" data-key="points">
+        <view class="num">{{profile.points || 0}}</view>
+        <view class="label">积分</view>
+      </view>
+      <view class="stat" bindtap="openEntry" data-key="coupons">
+        <view class="num">{{profile.couponCount || 0}}</view>
+        <view class="label">优惠券</view>
+      </view>
+      <view class="stat" bindtap="openEntry" data-key="favorites">
+        <view class="num">{{profile.favoriteCount || 0}}</view>
+        <view class="label">收藏</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goOrders">
+    <view class="between">
+      <view>
+        <view style="font-size: 28rpx">我的订单</view>
+        <view class="small muted" style="margin-top: 4rpx">查看全部订单与物流</view>
+      </view>
+      <view class="small muted">查看 →</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="entry-grid">
+      <view class="entry" wx:for="{{entries}}" wx:key="key" data-key="{{item.key}}" bindtap="openEntry">
+        <view class="ico {{item.key === 'points' ? 'blue' : ''}}">{{item.ico}}</view>
+        <view>{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="list-item">
+      <view class="small muted" style="width: 150rpx">客服时间</view>
+      <view style="flex: 1; text-align: right; font-size: 24rpx">09:00 — 21:00</view>
+    </view>
+    <view class="list-item">
+      <view class="small muted" style="width: 150rpx">售后说明</view>
+      <view style="flex: 1; text-align: right; font-size: 24rpx">7 天无理由 · 质量问题包邮</view>
+    </view>
+    <view class="list-item" bindtap="logout" wx:if="{{logged}}">
+      <view style="flex:1;text-align:center;color:#b4483c;font-size: 24rpx">退出登录</view>
+    </view>
+  </view>
+
+  <view class="small muted" style="text-align:center;padding: 20rpx 0 40rpx">孔雀鸟袜业 · 从袜机到脚尖</view>
+  <view class="tab-space"></view>
+</view>

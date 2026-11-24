@@ -1,0 +1,54 @@
+<view wx:if="{{loading}}" class="empty">正在读取订单…</view>
+
+<view wx:elif="{{order}}" class="container" style="padding-bottom: 200rpx">
+  <view class="status-card">
+    <view class="serif" style="font-size: 40rpx">{{statusText}}</view>
+    <view class="small" style="opacity: 0.7; margin-top: 6rpx">{{order.payStatus === 'PAID' ? '已支付' : '未支付'}} · {{order.orderNo}}</view>
+  </view>
+
+  <view class="card" wx:if="{{order.receiverName}}">
+    <view style="font-size: 28rpx">{{order.receiverName}} <text class="small muted" style="margin-left: 10rpx">{{order.receiverPhone}}</text></view>
+    <view class="small muted" style="margin-top: 6rpx; line-height: 1.7">{{order.receiverAddress}}</view>
+  </view>
+
+  <view class="card" style="padding: 6rpx 24rpx">
+    <view class="list-item" wx:for="{{items}}" wx:key="id">
+      <image class="thumb" src="{{item.image}}" mode="aspectFill" data-spuId="{{item.spuId}}" bindtap="goProduct" />
+      <view class="info">
+        <view style="font-size: 26rpx; line-height: 1.4">{{item.name}}</view>
+        <view class="small muted" style="margin: 6rpx 0">{{item.spec}}</view>
+        <view class="between">
+          <view class="price" style="font-size: 28rpx"><text class="unit">¥</text>{{item.priceText}}</view>
+          <view class="small muted">× {{item.qty}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="kv"><view class="k">商品金额</view><view class="v">¥{{totalText}}</view></view>
+    <view class="kv"><view class="k">优惠</view><view class="v">-¥{{discountText}}</view></view>
+    <view class="kv"><view class="k">运费 / 服务费</view><view class="v">¥{{freightText}}</view></view>
+    <view class="kv"><view class="k">应付金额</view><view class="v price" style="font-size:30rpx">¥{{payableText}}</view></view>
+  </view>
+
+  <view class="card">
+    <view class="kv"><view class="k">订单编号</view><view class="v">{{order.orderNo}}</view></view>
+    <view class="kv"><view class="k">下单时间</view><view class="v">{{createdAt}}</view></view>
+    <view class="kv"><view class="k">订单来源</view><view class="v">{{order.source || 'MINI'}}</view></view>
+    <view class="kv" wx:if="{{order.pickTask}}"><view class="k">拣货任务</view><view class="v">{{order.pickTask.taskNo}} · {{order.pickTask.status}}</view></view>
+    <view class="kv" wx:if="{{order.remark}}"><view class="k">备注</view><view class="v">{{order.remark}}</view></view>
+  </view>
+
+  <view class="notice" wx:if="{{order.status === 'SHIPPED'}}">
+    包裹已交快递，可点击下方「查看物流」查看发货信息。消费者端无租户物流接口权限时，将展示订单状态与发货单号。
+  </view>
+
+  <view class="bottom-bar" wx:if="{{order.status === 'PENDING_PAY' || order.status === 'SHIPPED' || order.status === 'PAID' || order.status === 'FINISHED'}}">
+    <view class="btn btn-ghost btn-sm" wx:if="{{order.status === 'PENDING_PAY'}}" bindtap="cancel" style="flex:none">取消订单</view>
+    <view class="btn btn-ghost btn-sm" wx:if="{{order.status !== 'PENDING_PAY'}}" bindtap="goLogistics" style="flex:none">查看物流</view>
+    <view class="btn btn-ghost btn-sm" wx:if="{{order.status === 'PAID' || order.status === 'SHIPPED' || order.status === 'FINISHED'}}" bindtap="goAftersale" style="flex:none">申请售后</view>
+    <view class="btn btn-primary" wx:if="{{order.status === 'PENDING_PAY'}}" bindtap="pay">去支付</view>
+    <view class="btn btn-primary" wx:if="{{order.status === 'SHIPPED'}}" bindtap="confirm">确认收货</view>
+  </view>
+</view>

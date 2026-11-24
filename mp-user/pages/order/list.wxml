@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="value" class="tab {{status === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeTab">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取订单…</view>
+
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">还没有订单</view>
+    <view style="margin-bottom: 26rpx">去挑一双适合今天的袜子吧</view>
+    <view class="btn btn-ghost" bindtap="goHome" style="width: 240rpx; margin: 0 auto">去逛逛</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="between">
+      <view class="small muted">{{item.orderNo}}</view>
+      <view class="small" style="color: #b5814f">{{item.statusText}}</view>
+    </view>
+    <view class="row" style="margin-top: 16rpx; gap: 12rpx">
+      <image wx:for="{{item.items}}" wx:for-item="pic" wx:key="id" src="{{pic.image}}" mode="aspectFill" style="width: 120rpx; height: 144rpx; border-radius: 12rpx; background:#f1e9de" />
+      <view style="flex: 1; text-align: right">
+        <view class="price" style="font-size: 32rpx"><text class="unit">¥</text>{{item.payable}}</view>
+        <view class="small muted">共 {{item.itemCount}} 件</view>
+      </view>
+    </view>
+    <view class="between" style="margin-top: 16rpx">
+      <view class="small muted">{{item.createdAt}}</view>
+      <view class="small" style="color: #4f4740">查看详情 ›</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && list.length && !hasMore}}" class="small muted" style="text-align:center;padding:20rpx 0 40rpx">已经到底了</view>
+</view>

@@ -1,0 +1,18 @@
+# Flutter 平台目录由 `flutter create .` 生成，本仓库只维护 lib 与配置
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+android/
+ios/
+web/
+windows/
+linux/
+macos/
+
+# 本地 API 地址覆盖
+lib/core/config.local.dart

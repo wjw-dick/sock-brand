@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/product/detail",
+    "pages/checkout/checkout",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/logistics/logistics",
+    "pages/points/points",
+    "pages/coupons/coupons",
+    "pages/favorites/favorites",
+    "pages/address/address",
+    "pages/profile/profile",
+    "pages/agreement/agreement",
+    "pages/aftersale/aftersale"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF6F0",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "孔雀鸟优选",
+    "backgroundColor": "#FAF6F0",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8B8177",
+    "selectedColor": "#0F6B73",
+    "backgroundColor": "#FFFDFA",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/category/category", "text": "分类" },
+      { "pagePath": "pages/cart/cart", "text": "购物车" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

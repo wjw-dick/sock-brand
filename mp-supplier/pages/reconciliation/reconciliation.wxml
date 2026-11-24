@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 8rpx 0 6rpx">对账单</view>
+  <view class="sub" style="margin-bottom: 22rpx">RECONCILIATION</view>
+
+  <view class="notice" style="margin-bottom: 20rpx">
+    对账单由总部按期生成；如有数量或金额差异，请提交申诉并说明，总部处理后可再次对账。
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取对账单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无对账单</view>
+    <view>总部生成后会同步到这里</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.reconciliationNo}}</view>
+      <view class="tag {{item.status === 'CONFIRMED' ? 'tag-success' : item.status === 'DISPUTED' ? 'tag-danger' : 'tag-warm'}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin: 8rpx 0 14rpx">账期 {{item.period}} · {{item.createdAt}}</view>
+    <view class="between">
+      <view>
+        <view class="small muted">对账金额</view>
+        <view class="price" style="font-size: 36rpx">¥{{item.amount}}</view>
+      </view>
+      <view class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="openDispute">差异申诉</view>
+    </view>
+    <view class="small" wx:if="{{item.disputeReason}}" style="color:#b4483c; margin-top:12rpx">申诉说明：{{item.disputeReason}}</view>
+  </view>
+
+  <view class="mask" wx:if="{{showDispute}}" bindtap="closeDispute">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>差异申诉</view>
+        <view class="small muted" bindtap="closeDispute">关闭</view>
+      </view>
+      <view class="field">
+        <textarea class="input" style="height: 200rpx; padding: 18rpx" value="{{reason}}" bindinput="onReason" placeholder="请说明差异项、数量与金额，便于总部核对"></textarea>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitDispute">提交申诉</view>
+    </view>
+  </view>
+</view>

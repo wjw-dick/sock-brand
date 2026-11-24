@@ -1,0 +1,21 @@
+.addr {
+  position: relative;
+}
+
+.check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 1rpx solid #cfc2b1;
+  font-size: 22rpx;
+  color: #fff9f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.check.on {
+  background: #201c18;
+  border-color: #201c18;
+}

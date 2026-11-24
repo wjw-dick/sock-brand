@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 8rpx 0 6rpx">退货质检</view>
+  <view class="sub" style="margin-bottom: 22rpx">SIGN · QC · RESTOCK</view>
+
+  <view class="notice" style="margin-bottom: 20rpx">
+    流程：签收登记 → 质检分级（可再售 / 降级 / 报损）→ 回库存。颜色与款号不符先挂「待质检」。
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取退货单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无退货单</view>
+    <view>消费者申请售后并寄回后，会出现在这里</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.returnNo}}</view>
+      <view class="tag {{item.status === 'SIGNED' ? 'tag-warm' : 'tag-success'}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin-top: 8rpx">原订单 {{item.orderNo}} · 退货件数 {{item.items.length}}</view>
+    <view class="small" wx:if="{{item.qcText}}" style="margin-top: 6rpx; color:#3e7a5c">质检结果：{{item.qcText}} {{item.qcRemark}}</view>
+    <view class="row" style="gap: 14rpx; margin-top: 18rpx; justify-content: flex-end">
+      <view class="btn btn-ghost btn-sm" wx:if="{{item.canSign}}" data-index="{{index}}" bindtap="sign">签收登记</view>
+      <view class="btn btn-primary btn-sm" wx:if="{{item.status === 'SIGNED' || item.status === 'QC'}}" data-id="{{item.id}}" bindtap="openQc">质检分级</view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showQc}}" bindtap="closeQc">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>质检分级</view>
+        <view class="small muted" bindtap="closeQc">关闭</view>
+      </view>
+      <view class="chips" style="margin-bottom: 22rpx">
+        <view wx:for="{{results}}" wx:key="value" class="chip {{qcResultValue === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="pickResult">{{item.label}}</view>
+      </view>
+      <view class="field">
+        <view class="field-label">质检备注</view>
+        <textarea class="input" style="height: 180rpx; padding: 18rpx" value="{{qcRemark}}" bindinput="onQcRemark" placeholder="如：外包装完好，袜品未拆封"></textarea>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitQc">提交质检结果</view>
+      <view class="small muted" style="margin-top: 16rpx; line-height: 1.8">
+        可再售回成品仓；降级退仓；报损不回库存。提交后库存数量按结果变化。
+      </view>
+    </view>
+  </view>
+</view>

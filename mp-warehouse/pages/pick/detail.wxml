@@ -1,0 +1,71 @@
+<view wx:if="{{loading}}" class="empty">正在读取任务…</view>
+
+<view wx:elif="{{task}}" class="container" style="padding-bottom: 200rpx">
+  <view class="head-card">
+    <view class="between">
+      <view class="serif" style="font-size: 38rpx">{{task.taskNo}}</view>
+      <view class="tag {{task.status === 'PICKING' ? 'tag-warm' : 'tag-success'}}">{{statusText}}</view>
+    </view>
+    <view class="small" style="opacity: 0.72; margin-top: 8rpx">订单 {{order.orderNo}} · {{order.orderType}}</view>
+    <view class="small" style="opacity: 0.72; margin-top: 4rpx">收货人 {{order.receiverName}} · {{order.receiverAddress}}</view>
+  </view>
+
+  <view class="card">
+    <view class="between" style="margin-bottom: 16rpx">
+      <view style="font-size: 28rpx">拣货明细</view>
+      <view class="small muted">需扫 SKU 编码核对</view>
+    </view>
+    <view class="pick-item" wx:for="{{items}}" wx:key="id">
+      <view style="flex: 1">
+        <view style="font-size: 26rpx">{{item.spuName}}</view>
+        <view class="small muted" style="margin-top: 4rpx">{{item.colorName}} / {{item.sizeName}} · {{item.skuCode}}</view>
+        <view class="small" style="margin-top: 6rpx">应拣 {{item.qty}} · 已拣 {{item.pickedQty}} <text wx:if="{{item.diffQty}}" style="color:#b4483c">· 差异 {{item.diffQty}}</text></view>
+      </view>
+      <view class="btn btn-ghost btn-sm" data-index="{{index}}" bindtap="openShortage">缺货</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">扫码核对</view>
+    <view class="scan-box">
+      <input class="input" value="{{skuCode}}" bindinput="onSku" placeholder="扫描或输入 SKU 编码" style="flex:1" />
+      <view class="btn btn-soft btn-sm" bindtap="scanCode" style="height: 80rpx; padding: 0 24rpx">扫码</view>
+    </view>
+    <view class="row" style="gap: 16rpx">
+      <view style="flex: 1">
+        <view class="field-label">数量</view>
+        <input class="input" type="number" value="{{scanQty}}" bindinput="onQty" />
+      </view>
+      <view class="btn btn-blue" bindtap="submitScan" style="flex: 1; margin-top: 34rpx">核对</view>
+    </view>
+    <view class="small muted" style="margin-top: 14rpx">错扫会阻断并提示，请核对颜色与尺码后再提交。</view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn btn-ghost" wx:if="{{task.status === 'PENDING'}}" bindtap="start">开始拣货</view>
+    <view class="btn btn-primary" bindtap="goPack">去打包</view>
+  </view>
+
+  <view class="mask" wx:if="{{showShortage}}" bindtap="closeShortage">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>缺货登记</view>
+        <view class="small muted" bindtap="closeShortage">关闭</view>
+      </view>
+      <view class="field-label">缺货商品</view>
+      <view class="chips" style="margin-bottom: 22rpx">
+        <view wx:for="{{items}}" wx:key="id" class="chip {{index === shortageIndex ? 'active' : ''}}" data-index="{{index}}" bindtap="pickShortageItem">{{item.spuName}} {{item.sizeName}}</view>
+      </view>
+      <view class="field">
+        <view class="field-label">差异数量</view>
+        <input class="input" type="number" value="{{diffQty}}" bindinput="onDiff" />
+      </view>
+      <view class="field">
+        <view class="field-label">原因</view>
+        <input class="input" value="{{reason}}" bindinput="onReason" placeholder="实物缺码 / 色差 / 破损" />
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitShortage">提交缺货登记</view>
+      <view class="small muted" style="margin-top: 16rpx; line-height: 1.8">提交后订单转缺货处理，后台可见；部分退款或换款由客服跟进。</view>
+    </view>
+  </view>
+</view>

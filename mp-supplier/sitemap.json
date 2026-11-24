@@ -1,0 +1,9 @@
+{
+  "desc": "孔雀鸟供应小程序 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

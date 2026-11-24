@@ -1,0 +1,9 @@
+.coupon {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.coupon.used {
+  opacity: 0.5;
+}

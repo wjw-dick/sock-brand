@@ -1,0 +1,49 @@
+<view wx:if="{{loading}}" class="empty">正在读取订单…</view>
+
+<view wx:elif="{{order}}" class="container">
+  <view class="status-card">
+    <view class="serif" style="font-size: 40rpx">{{statusText}}</view>
+    <view class="small" style="opacity: 0.7; margin-top: 6rpx">{{order.orderNo}} · {{createdAt}}</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted">客户收货信息</view>
+    <view style="font-size: 28rpx; margin-top: 6rpx">{{order.receiverName}} <text class="small muted" style="margin-left: 10rpx">{{order.receiverPhone}}</text></view>
+    <view class="small muted" style="margin-top: 4rpx; line-height: 1.7">{{order.receiverAddress}}</view>
+  </view>
+
+  <view class="card" style="padding: 6rpx 24rpx">
+    <view class="list-item" wx:for="{{items}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" style="width: 120rpx; height: 144rpx; border-radius: 10rpx; background:#f1e9de; flex:none" />
+      <view style="flex:1; margin-left: 18rpx; min-width: 0">
+        <view style="font-size: 26rpx">{{item.name}}</view>
+        <view class="small muted" style="margin: 4rpx 0">{{item.spec}}</view>
+        <view class="between">
+          <view class="serif" style="font-size: 28rpx">¥{{item.price}}</view>
+          <view class="small muted">× {{item.qty}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="kv"><view class="k">商品金额</view><view class="v">¥{{total}}</view></view>
+    <view class="kv"><view class="k">运费 / 服务费</view><view class="v">¥{{freight}}</view></view>
+    <view class="kv"><view class="k">应付金额</view><view class="v price" style="font-size:30rpx">¥{{payable}}</view></view>
+    <view class="kv"><view class="k">预计佣金</view><view class="v" style="color:#3e7a5c">¥{{commission}}</view></view>
+  </view>
+
+  <view class="card">
+    <view class="between">
+      <view>
+        <view class="small muted">物流信息</view>
+        <view style="font-size: 26rpx; margin-top: 6rpx">{{logisticsText}}</view>
+      </view>
+      <view class="btn btn-ghost btn-sm" wx:if="{{shipment && shipment.expressNo}}" bindtap="copyNo">复制单号</view>
+    </view>
+  </view>
+
+  <view class="notice">
+    售后协同请联系运营：渠道订单由工厂直发，退换货需在订单完成后按平台规则发起。
+  </view>
+</view>

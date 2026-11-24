@@ -1,0 +1,57 @@
+<view wx:if="{{loading}}" class="empty">正在读取供货单…</view>
+
+<view wx:elif="{{po}}" class="container" style="padding-bottom: 200rpx">
+  <view class="head-card">
+    <view class="between">
+      <view class="serif" style="font-size: 36rpx">{{po.poNo}}</view>
+      <view class="tag {{po.status === 'PENDING' ? 'tag-warm' : po.status === 'REJECTED' ? 'tag-danger' : 'tag-success'}}">{{statusText}}</view>
+    </view>
+    <view class="small" style="opacity: 0.72; margin-top: 8rpx">类型 {{po.poType}} · 交期 {{po.deliveryDate || '—'}}</view>
+    <view class="small" style="opacity: 0.72; margin-top: 4rpx">下单时间 {{po.createdAt}}</view>
+  </view>
+
+  <view class="card" style="padding: 6rpx 24rpx">
+    <view class="list-item" wx:for="{{items}}" wx:key="id">
+      <view style="flex:1">
+        <view style="font-size: 26rpx">{{item.itemName}}</view>
+        <view class="small muted">{{item.spec}} · 单价 ¥{{item.unitPrice}}</view>
+      </view>
+      <view style="text-align:right">
+        <view class="small muted">× {{item.qty}}</view>
+        <view class="serif" style="font-size: 26rpx">¥{{item.amount}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!items.length}}" class="empty">该供货单暂无明细</view>
+  </view>
+
+  <view class="card">
+    <view class="kv"><view class="k">供货总额</view><view class="v price" style="font-size:32rpx">¥{{total}}</view></view>
+    <view class="kv"><view class="k">供应商</view><view class="v">{{po.supplierName}}</view></view>
+    <view class="kv" wx:if="{{po.rejectReason}}"><view class="k">拒单原因</view><view class="v" style="color:#b4483c">{{po.rejectReason}}</view></view>
+  </view>
+
+  <view class="notice">
+    接单前请确认原料与产能；资质过期的供应商将被阻断接单。发货后总部可同步收货。
+  </view>
+
+  <view class="bottom-bar" wx:if="{{po.status === 'PENDING'}}">
+    <view class="btn btn-ghost" bindtap="openReject">拒单</view>
+    <view class="btn btn-primary" bindtap="accept">接单</view>
+  </view>
+  <view class="bottom-bar" wx:elif="{{po.status === 'ACCEPTED'}}">
+    <view class="btn btn-primary" bindtap="ship">确认发货</view>
+  </view>
+
+  <view class="mask" wx:if="{{showReject}}" bindtap="closeReject">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>拒单原因</view>
+        <view class="small muted" bindtap="closeReject">关闭</view>
+      </view>
+      <view class="field">
+        <textarea class="input" style="height: 180rpx; padding: 18rpx" value="{{reason}}" bindinput="onReason" placeholder="如：原料短缺，预计 7 天后可排产"></textarea>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitReject">提交拒单</view>
+    </view>
+  </view>
+</view>

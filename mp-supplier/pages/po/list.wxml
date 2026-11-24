@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="between" style="padding: 10rpx 0 20rpx">
+    <view>
+      <view class="serif title">{{profile.name || user.nickname || '供应商工作台'}}</view>
+      <view class="sub">{{profile.supplierNo || 'SUPPLIER'}} · 账期 {{profile.accountPeriod || 30}} 天</view>
+    </view>
+    <view class="tag tag-warm" bindtap="logout">退出</view>
+  </view>
+
+  <view wx:if="{{profile.qualified === false}}" class="notice" style="margin-bottom: 20rpx">
+    资质已过期或未完善，接单会被阻断。请到「资质维护」更新营业执照与检测报告。
+  </view>
+
+  <view class="card">
+    <view class="entry-grid">
+      <view class="entry" data-page="/pages/po/list" bindtap="go">
+        <view class="ico blue">单</view>
+        <view>供货单</view>
+      </view>
+      <view class="entry" data-page="/pages/reconciliation/reconciliation" bindtap="go">
+        <view class="ico">对</view>
+        <view>对账</view>
+      </view>
+      <view class="entry" data-page="/pages/settlement/settlement" bindtap="go">
+        <view class="ico">结</view>
+        <view>结算开票</view>
+      </view>
+      <view class="entry" data-page="/pages/qualification/qualification" bindtap="go">
+        <view class="ico">资</view>
+        <view>资质维护</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="value" class="tab {{status === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeTab">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取供货单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无供货单</view>
+    <view>总部下达采购单后会出现在这里</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.poNo}}</view>
+      <view class="tag {{item.status === 'PENDING' ? 'tag-warm' : item.status === 'REJECTED' ? 'tag-danger' : item.status === 'SHIPPED' ? 'tag-success' : ''}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin: 8rpx 0 12rpx">{{item.poType}} · 交期 {{item.deliveryDate}} · {{item.itemCount}} 项</view>
+    <view style="font-size: 24rpx; color:#4f4740; line-height:1.6">{{item.summary}}</view>
+    <view class="between" style="margin-top: 14rpx">
+      <view class="small muted">{{item.createdAt}}</view>
+      <view class="price" style="font-size: 30rpx">¥{{item.total}}</view>
+    </view>
+    <view class="small" wx:if="{{item.rejectReason}}" style="color:#b4483c; margin-top:8rpx">拒单原因：{{item.rejectReason}}</view>
+  </view>
+</view>

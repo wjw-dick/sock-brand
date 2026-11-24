@@ -1,0 +1,90 @@
+<view class="container">
+  <view wx:if="{{addresses.length}}">
+    <view class="card addr" wx:for="{{addresses}}" wx:key="id" data-index="{{index}}" bindtap="chooseAddress" style="border-color: {{index === addressIndex ? '#201c18' : '#e8ded1'}}">
+      <view class="between">
+        <view style="font-size: 28rpx">{{item.receiver}} <text class="small muted" style="margin-left: 10rpx">{{item.phone}}</text></view>
+        <view class="check {{index === addressIndex ? 'on' : ''}}">{{index === addressIndex ? '✓' : ''}}</view>
+      </view>
+      <view class="small muted" style="margin-top: 6rpx; line-height: 1.7">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</view>
+    </view>
+  </view>
+  <view wx:else class="card" style="text-align: center; padding: 40rpx 24rpx">
+    <view class="small muted" style="margin-bottom: 18rpx">还没有收货地址</view>
+    <view class="btn btn-ghost btn-sm" bindtap="addAddress">新增地址</view>
+  </view>
+
+  <view class="card" style="padding: 6rpx 24rpx">
+    <view class="list-item" wx:for="{{items}}" wx:key="skuId">
+      <image class="thumb" src="{{item.image}}" mode="aspectFill" />
+      <view class="info">
+        <view style="font-size: 26rpx; line-height: 1.4">{{item.name}}</view>
+        <view class="small muted" style="margin: 6rpx 0">{{item.spec}}</view>
+        <view class="between">
+          <view class="price" style="font-size: 30rpx"><text class="unit">¥</text>{{item.priceText}}</view>
+          <view class="small muted">× {{item.qty}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!items.length}}" class="empty">正在加载商品…</view>
+  </view>
+
+  <view class="card" style="padding: 6rpx 24rpx">
+    <view class="list-item" bindtap="openCoupons">
+      <view style="flex:1;font-size: 26rpx">优惠券</view>
+      <view class="small" style="color: {{couponIndex >= 0 ? '#2f5fe0' : '#8b8177'}}">{{couponText}} ›</view>
+    </view>
+    <view class="list-item">
+      <view style="flex:1;font-size: 26rpx">积分抵扣</view>
+      <view class="small muted" style="margin-right: 16rpx">{{points}} 积分</view>
+      <switch checked="{{usePoints}}" color="#201C18" bindchange="togglePoints" />
+    </view>
+    <view class="list-item">
+      <view style="flex:1;font-size: 26rpx;flex:none;width:140rpx">订单备注</view>
+      <input class="input" style="flex:1;height:60rpx;border:none;background:#f8f2ea" placeholder="选填，如放门卫" value="{{remark}}" bindinput="onRemark" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="between" style="margin-bottom: 12rpx">
+      <view class="small muted">商品合计</view>
+      <view class="price" style="font-size: 30rpx">¥{{totalText}}</view>
+    </view>
+    <view class="between" style="margin-bottom: 12rpx">
+      <view class="small muted">运费与优惠</view>
+      <view class="small muted">提交订单时按后台规则计算</view>
+    </view>
+    <view class="notice" style="margin-top: 12rpx">优惠券与积分可叠加，具体抵扣金额以订单结算结果为准。</view>
+  </view>
+
+  <view class="tab-space"></view>
+
+  <view class="bottom-bar">
+    <view style="flex:1">
+      <view class="small muted">应付金额（预估）</view>
+      <view class="price" style="font-size: 36rpx">¥{{totalText}}</view>
+    </view>
+    <view class="btn btn-primary" style="flex:none;padding:0 44rpx" bindtap="submit">{{submitting ? '提交中…' : '提交订单'}}</view>
+  </view>
+
+  <view class="mask" wx:if="{{showCoupons}}" bindtap="closeCoupons">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>选择优惠券</view>
+        <view class="small muted" bindtap="closeCoupons">关闭</view>
+      </view>
+      <view class="card" bindtap="clearCoupon" style="box-shadow:none">
+        <view class="between"><view style="font-size:26rpx">不使用优惠券</view><view class="small muted">{{couponIndex < 0 ? '已选' : ''}}</view></view>
+      </view>
+      <view class="card" wx:for="{{coupons}}" wx:key="id" data-index="{{index}}" bindtap="pickCoupon" style="box-shadow:none">
+        <view class="between">
+          <view>
+            <view style="font-size:28rpx">{{item.name}}</view>
+            <view class="small muted" style="margin-top:4rpx">满 ¥{{item.threshold}} 可用</view>
+          </view>
+          <view class="price" style="font-size:34rpx">-¥{{item.amount}}</view>
+        </view>
+      </view>
+      <view wx:if="{{!coupons.length}}" class="empty">暂无可用优惠券</view>
+    </view>
+  </view>
+</view>

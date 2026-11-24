@@ -1,0 +1,146 @@
+<view wx:if="{{loading}}" class="empty">正在展开这双袜子…</view>
+
+<view wx:elif="{{product}}">
+  <swiper class="slider" indicator-dots="{{images.length > 1}}" indicator-color="rgba(32,28,24,0.2)" indicator-active-color="#201C18" bindchange="onSwiper">
+    <swiper-item wx:for="{{images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <view class="thumb-strip" wx:if="{{images.length > 1}}">
+    <image wx:for="{{images}}" wx:key="*this" src="{{item}}" class="{{activeImage === item ? 'active' : ''}}" mode="aspectFill" data-url="{{item}}" bindtap="chooseThumb" />
+  </view>
+
+  <view class="container">
+    <view class="row" style="gap: 12rpx; margin-bottom: 12rpx">
+      <view class="tag tag-warm">{{product.scene || '日常通勤'}}</view>
+      <view class="tag">{{product.needleCount || '168 针'}}</view>
+      <view class="tag" wx:if="{{product.certReportNo}}">检测报告</view>
+    </view>
+
+    <view class="serif title">{{product.name}}</view>
+    <view class="small muted sub">款号 {{product.spuNo}} · {{product.material}} · {{product.spec}}</view>
+    <view class="price"><text class="unit">¥</text>{{activeSku ? activeSku.retailPrice : defaultPrice}}<text class="small muted" style="margin-left: 12rpx">含税 · 满 99 包邮</text></view>
+
+    <view class="divider"></view>
+
+    <view class="field-label">颜色 · {{colors.length}} 色</view>
+    <view class="chips" style="margin-bottom: 26rpx">
+      <view class="chip {{item.id === colorId ? 'active' : ''}}" wx:for="{{colors}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseColor">
+        <view class="dot" style="background: {{item.rgb}}"></view>
+        {{item.colorName}}
+      </view>
+    </view>
+
+    <view class="between" style="margin-bottom: 12rpx">
+      <view class="field-label" style="margin: 0">尺码 · 不可售会置灰</view>
+      <view class="small" style="color: #2f5fe0" bindtap="openSize">尺码助手 →</view>
+    </view>
+    <view class="chips" style="margin-bottom: 14rpx">
+      <view
+        wx:for="{{sizes}}"
+        wx:key="id"
+        class="chip {{item.id === sizeId ? 'active' : ''}} {{sizeAvailable(item) ? '' : 'disabled'}}"
+        data-index="{{index}}"
+        bindtap="chooseSize"
+      >{{item.sizeName}}</view>
+    </view>
+    <view class="small" wx:if="{{activeSku}}" style="color: {{activeSku.available > 0 ? '#3e7a5c' : '#b4483c'}}">
+      {{activeSku.available > 0 ? '现货 ' + activeSku.available + ' 双' : '此尺码暂时缺货，可选择相邻尺码'}}
+    </view>
+
+    <view class="row" style="margin: 22rpx 0 28rpx">
+      <view class="small muted">数量</view>
+      <view class="qty">
+        <view class="qty-btn" bindtap="minus">−</view>
+        <view class="qty-num">{{qty}}</view>
+        <view class="qty-btn" bindtap="plus">＋</view>
+      </view>
+    </view>
+
+    <view class="notice">自有工厂直发 · 7 天无理由退换 · 色号与尺码双人核对后出库。</view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <view class="section-title">产品标识</view>
+          <view class="section-sub">GB 5296.4 完整标注</view>
+        </view>
+      </view>
+      <view class="card" style="padding: 6rpx 24rpx">
+        <view class="kv"><view class="k">纤维含量</view><view class="v">{{fiberText}}</view></view>
+        <view class="kv"><view class="k">安全类别</view><view class="v">{{product.safetyCategory || 'B 类（直接接触皮肤）'}}</view></view>
+        <view class="kv"><view class="k">执行标准</view><view class="v">{{product.execStandard || 'FZ/T 73001'}}</view></view>
+        <view class="kv"><view class="k">质量等级</view><view class="v">{{product.qualityGrade || '合格品'}}</view></view>
+        <view class="kv"><view class="k">制造者</view><view class="v">{{product.manufacturer || '孔雀鸟袜业有限公司'}}</view></view>
+        <view class="kv"><view class="k">地址</view><view class="v">{{product.manufacturerAddr || '浙江省诸暨市大唐袜业园区'}}</view></view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <view class="section-title">洗护与色差</view>
+          <view class="section-sub">CARE &amp; COLOR</view>
+        </view>
+      </view>
+      <view class="card">
+        <view class="field-label">洗护说明</view>
+        <view class="body-text">{{product.careMethod || '30℃ 以下轻柔手洗，避免高温烘干与漂白，深浅色分开洗涤。'}}</view>
+        <view class="field-label" style="margin-top: 22rpx">色差说明</view>
+        <view class="body-text">{{product.colorDiffNotice || '受拍摄光线与屏幕显色影响，实物颜色可能与图片存在轻微差异，属正常色差范围。'}}</view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{product.description}}">
+      <view class="section-head">
+        <view>
+          <view class="section-title">工艺叙事</view>
+          <view class="section-sub">CRAFT STORY</view>
+        </view>
+      </view>
+      <view class="card">
+        <view class="body-text">{{product.description}}</view>
+      </view>
+    </view>
+
+    <view class="tab-space"></view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="fav" bindtap="toggleFavorite">
+      <view class="fav-ico {{favorite ? 'on' : ''}}">♡</view>
+      <view class="small">{{favorite ? '已收藏' : '收藏'}}</view>
+    </view>
+    <view class="btn btn-ghost" bindtap="addCart">加入购物车</view>
+    <view class="btn btn-primary" bindtap="buyNow">立即购买</view>
+  </view>
+
+  <view class="mask" wx:if="{{showSize}}" bindtap="closeSize">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">
+        <view>尺码助手</view>
+        <view class="small muted" bindtap="closeSize">关闭</view>
+      </view>
+      <view class="small muted" style="margin-bottom: 20rpx; line-height: 1.8">
+        量脚长：赤脚站立，取脚跟到最长脚趾的直线距离；介于两码之间建议选大一码。
+      </view>
+      <view class="row" style="gap: 16rpx">
+        <view class="field" style="flex: 1">
+          <view class="field-label">脚长 cm</view>
+          <input class="input" type="digit" value="{{footLength}}" bindinput="onFoot" placeholder="如 24.5" />
+        </view>
+        <view class="field" style="flex: 1">
+          <view class="field-label">日常鞋码</view>
+          <input class="input" type="number" value="{{shoeSize}}" bindinput="onShoe" placeholder="如 39" />
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="recommend">获取推荐</view>
+      <view class="card" style="margin-top: 22rpx; box-shadow: none" wx:if="{{sizeResult}}">
+        <view class="serif" style="font-size: 36rpx; margin-bottom: 6rpx">{{sizeResult.recommended ? sizeResult.recommended.sizeName : '未匹配到尺码'}}</view>
+        <view class="small muted">{{sizeResult.tip}}</view>
+        <view class="small muted" style="margin-top: 12rpx">婴童袜按年龄与脚长双维度推荐，36 个月及以下执行 GB 31701 A 类。</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,121 @@
+<view class="container">
+  <view class="brand-head">
+    <image class="brand-logo" src="../../images/brand-logo.png" mode="heightFix" />
+    <view class="brand-sub">SOCK MANUFACTURER · SINCE 2006</view>
+  </view>
+
+  <view class="hero">
+    <swiper class="hero-swiper" indicator-dots="{{banners.length > 1}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#FFF9F1" autoplay circular>
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image src="{{item.imageUrl}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view class="hero-mask"></view>
+    <view class="hero-text">
+      <view class="title">从袜机到脚尖\n把舒适做进每一针</view>
+      <view class="desc">自有工厂 · 精梳棉与美利奴羊毛 · 无骨缝头</view>
+    </view>
+  </view>
+
+  <view class="quick">
+    <view class="quick-item" bindtap="goCategory">
+      <view class="quick-ico">爆</view>
+      <view class="quick-name">本季爆款</view>
+      <view class="quick-desc">工厂直发</view>
+    </view>
+    <view class="quick-item" bindtap="goCategory">
+      <view class="quick-ico blue">新</view>
+      <view class="quick-name">新品上架</view>
+      <view class="quick-desc">每周三更新</view>
+    </view>
+    <view class="quick-item" bindtap="goActivity">
+      <view class="quick-ico">礼</view>
+      <view class="quick-name">限时活动</view>
+      <view class="quick-desc">与小程序同价</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view>
+        <view class="section-title">按场景选</view>
+        <view class="section-sub">SCENE EDIT</view>
+      </view>
+    </view>
+    <view class="grid2">
+      <view class="scene" wx:for="{{scenes}}" wx:key="name" data-keyword="{{item.keyword}}" bindtap="goScene">
+        <image src="{{item.image}}" mode="aspectFill" />
+        <view class="scene-body">
+          <view class="serif scene-name">{{item.name}}</view>
+          <view class="scene-en">{{item.en}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{activities.length}}">
+    <view class="section-head">
+      <view>
+        <view class="section-title">正在发生</view>
+        <view class="section-sub">BRAND MOMENTS</view>
+      </view>
+    </view>
+    <view class="card act" wx:for="{{activities}}" wx:key="id">
+      <view class="act-badge serif">{{item.typeText}}</view>
+      <view class="act-main">
+        <view class="act-name">{{item.name}}</view>
+        <view class="small muted">{{item.dateText}}</view>
+      </view>
+      <view class="tag tag-warm">{{item.typeText}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view>
+        <view class="section-title">本季新织</view>
+        <view class="section-sub">NEW ARRIVALS</view>
+      </view>
+      <view class="small muted" bindtap="goCategory">全部 →</view>
+    </view>
+    <view class="grid2">
+      <view class="product-card" wx:for="{{products}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+        <image class="thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="body">
+          <view class="name">{{item.name}}</view>
+          <view class="meta">{{item.meta}}</view>
+          <view class="price"><text class="unit">¥</text>{{item.price}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">正在整理货架…</view>
+  </view>
+
+  <view class="section">
+    <view class="factory-card">
+      <image class="factory-img" src="{{factory.imageUrl}}" mode="aspectFill" />
+      <view class="factory-body">
+        <view class="section-sub">OUR FACTORY</view>
+        <view class="serif factory-name">{{factory.name || '孔雀鸟自有袜厂'}}</view>
+        <view class="small muted factory-intro">{{factory.intro || '从纱线进厂到成品出库，织造、缝头、定型、染色、质检、包装全流程自有可控。'}}</view>
+        <view class="factory-stats">
+          <view class="stat">
+            <view class="serif num">{{factory.machineCount || 168}}</view>
+            <view class="small muted">袜机台数</view>
+          </view>
+          <view class="stat">
+            <view class="serif num">{{factory.areaSqm || 6800}}</view>
+            <view class="small muted">厂房面积㎡</view>
+          </view>
+          <view class="stat">
+            <view class="serif num">{{factory.monthlyCapacity || '260万'}}</view>
+            <view class="small muted">月产能双</view>
+          </view>
+        </view>
+        <view class="small muted factory-line">针数工艺：{{factory.needleTypes || '144针 / 168针 / 200针'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-space"></view>
+</view>

@@ -1,0 +1,25 @@
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1rpx solid #e8ded1;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 60rpx;
+  height: 58rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f2ea;
+  font-size: 28rpx;
+}
+
+.qty-num {
+  width: 80rpx;
+  height: 58rpx;
+  text-align: center;
+  font-size: 26rpx;
+  border: none;
+}

@@ -1,0 +1,24 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #fffdfa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1rpx solid #efe6da;
+}
+
+.search-btn {
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  color: #201c18;
+  flex: none;
+}
+
+.clear {
+  font-size: 20rpx;
+  color: #8b8177;
+  flex: none;
+}

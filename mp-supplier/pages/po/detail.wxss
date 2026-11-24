@@ -1,0 +1,7 @@
+.head-card {
+  background: #26221e;
+  color: #f7efe4;
+  border-radius: 20rpx;
+  padding: 30rpx 26rpx;
+  margin-bottom: 20rpx;
+}

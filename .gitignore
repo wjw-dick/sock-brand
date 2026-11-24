@@ -1,0 +1,43 @@
+# Java
+backend/target/
+backend/data/
+*.class
+*.log
+
+# Node
+node_modules/
+web-admin/dist/
+web-portal/dist/
+h5/dist/
+mp-*/miniprogram_npm/
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+
+# Env & secrets
+.env
+*.local
+deploy/.env
+
+# Runtime
+.dev-pids.json
+logs/
+.brandbuild/
+_cleanup_quarantine/
+
+# 本地脚本产物 / 部署备份与证书
+deploy/backups/
+deploy/nginx/certs/*
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Flutter / Android
+app/android/.gradle/
+app/android/local.properties
+app/ios/Pods/
+app/ios/.symlinks/

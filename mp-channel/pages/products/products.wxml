@@ -1,0 +1,39 @@
+<view class="search-bar">
+  <input class="input" value="{{keyword}}" placeholder="搜索款名或款号" confirm-type="search" bindinput="onKeyword" bindconfirm="search" />
+  <view class="small" bindtap="search">搜索</view>
+</view>
+
+<view class="container">
+  <view class="notice" style="margin-bottom: 20rpx">
+    展示代发价与可售量；点击商品展开 SKU，选择颜色尺码后进入代发报单。
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在读取可代发款…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无可代发款</view>
+    <view>请确认商品已上架且渠道分配了可售量</view>
+  </view>
+
+  <view class="card product" wx:for="{{list}}" wx:key="id">
+    <view class="row" style="gap: 20rpx" data-index="{{index}}" bindtap="toggle">
+      <image class="thumb" src="{{item.image}}" mode="aspectFill" />
+      <view style="flex: 1; min-width: 0">
+        <view style="font-size: 28rpx">{{item.name}}</view>
+        <view class="small muted" style="margin: 6rpx 0">{{item.spuNo}} · {{item.material}}</view>
+        <view class="price" style="font-size: 32rpx"><text class="unit">¥</text>{{item.priceLow}}<text class="small muted" style="font-family: inherit; font-weight: 400; margin-left: 8rpx">起</text></view>
+      </view>
+      <view class="small muted">{{expanded === index ? '收起' : '选款'}}</view>
+    </view>
+
+    <view wx:if="{{expanded === index}}" class="sku-list">
+      <view class="sku-row" wx:for="{{item.skus}}" wx:for-item="sku" wx:for-index="sIndex" wx:key="id">
+        <view style="flex: 1">
+          <view style="font-size: 24rpx">{{sku.colorName}} / {{sku.sizeName}}</view>
+          <view class="small muted">{{sku.code}} · 可售 {{sku.stock}}</view>
+        </view>
+        <view class="serif" style="font-size: 28rpx">¥{{sku.agentPrice}}</view>
+        <view class="btn btn-primary btn-sm" data-pindex="{{index}}" data-sindex="{{sIndex}}" bindtap="chooseSku">报单</view>
+      </view>
+    </view>
+  </view>
+</view>

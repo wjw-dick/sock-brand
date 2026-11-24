@@ -1,0 +1,8 @@
+.body-text {
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #4f4740;
+  background: #f8f2ea;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}

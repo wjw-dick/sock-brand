@@ -1,0 +1,51 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="empty">正在读取物流…</view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="between">
+        <view>
+          <view class="small muted">当前订单状态</view>
+          <view class="serif" style="font-size: 38rpx; margin-top: 6rpx">{{statusText}}</view>
+        </view>
+        <view class="tag {{order && order.status === 'SHIPPED' ? 'tag-warm' : ''}}">{{order && order.status === 'SHIPPED' ? '运输中' : '待更新'}}</view>
+      </view>
+      <view class="small muted" style="margin-top: 12rpx">订单号：{{order && order.orderNo}}</view>
+    </view>
+
+    <view class="card" wx:if="{{shipment}}">
+      <view class="small muted">承运快递</view>
+      <view style="font-size: 30rpx; margin: 6rpx 0 16rpx">{{shipment.expressCompany || '顺丰'}}</view>
+      <view class="small muted">运单号</view>
+      <view class="between" style="margin-top: 6rpx">
+        <view style="font-size: 28rpx; letter-spacing: 1rpx">{{shipment.expressNo}}</view>
+        <view class="btn btn-ghost btn-sm" bindtap="copyNo">复制</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{traces.length}}">
+      <view class="small muted" style="margin-bottom: 14rpx">物流轨迹</view>
+      <view class="trace" wx:for="{{traces}}" wx:key="index">
+        <view class="dot"></view>
+        <view style="flex: 1">
+          <view style="font-size: 26rpx">{{item.desc}}</view>
+          <view class="small muted">{{item.time}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{!shipment}}">
+      <view class="small muted" style="line-height: 1.9">
+        快递单号将在仓库打包发货后回传。消费者端无租户物流接口权限（403）时，此处展示订单状态与发货信息；如需实时轨迹请联系客服协助查询。
+      </view>
+    </view>
+
+    <view class="notice" style="margin-top: 8rpx">
+      自有工厂直发，通常 48 小时内发出；大促期间以订单状态更新为准。
+    </view>
+
+    <view class="small muted" style="text-align:center;padding: 30rpx 0">
+      下单时间：{{order && order.createdAt}}
+    </view>
+  </block>
+</view>

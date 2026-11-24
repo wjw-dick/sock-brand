@@ -1,0 +1,75 @@
+<view class="container">
+  <view class="head">
+    <view>
+      <view class="serif title">仓储工作台</view>
+      <view class="sub">{{user.nickname || '仓管员'}} · 仅见所属仓库数据</view>
+    </view>
+    <view class="tag tag-warm" bindtap="logout">退出</view>
+  </view>
+
+  <view wx:if="{{weak}}" class="notice" style="margin-bottom: 20rpx">
+    当前网络较弱，扫码提交失败时请勿重复提交，待网络恢复后在任务详情核对进度。
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat-card" bindtap="goPick" data-status="PENDING">
+      <view class="num">{{stats.pendingPick || 0}}</view>
+      <view class="label">待拣货</view>
+    </view>
+    <view class="stat-card" bindtap="goPick" data-status="PICKING">
+      <view class="num">{{stats.picking || 0}}</view>
+      <view class="label">拣货中</view>
+    </view>
+    <view class="stat-card" bindtap="goPack">
+      <view class="num">{{stats.packed || 0}}</view>
+      <view class="label">待发货</view>
+    </view>
+    <view class="stat-card" bindtap="goReturn">
+      <view class="num">{{stats.returnQc || 0}}</view>
+      <view class="label">退货待质检</view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top: 26rpx" bindtap="goCheck">
+    <view class="between">
+      <view>
+        <view style="font-size: 28rpx">库存盘点</view>
+        <view class="small muted" style="margin-top: 4rpx">待提交盘点单 {{stats.checkPending || 0}}</view>
+      </view>
+      <view class="small">查看 ›</view>
+    </view>
+  </view>
+
+  <view class="section-title" style="margin: 34rpx 0 16rpx">作业入口</view>
+
+  <view class="card entry" bindtap="goPick" data-status="PENDING">
+    <view class="ico">拣</view>
+    <view style="flex: 1">
+      <view style="font-size: 28rpx">拣货任务</view>
+      <view class="small muted">扫码核对 SKU、颜色与尺码</view>
+    </view>
+    <view class="small muted">›</view>
+  </view>
+
+  <view class="card entry" bindtap="goPack">
+    <view class="ico blue">包</view>
+    <view style="flex: 1">
+      <view style="font-size: 28rpx">打包发货</view>
+      <view class="small muted">称重、选快递、打面单、发货回传</view>
+    </view>
+    <view class="small muted">›</view>
+  </view>
+
+  <view class="card entry" bindtap="goReturn">
+    <view class="ico">退</view>
+    <view style="flex: 1">
+      <view style="font-size: 28rpx">退货质检</view>
+      <view class="small muted">签收登记 → 质检分级 → 回库存</view>
+    </view>
+    <view class="small muted">›</view>
+  </view>
+
+  <view class="notice" style="margin-top: 8rpx">
+    错扫会阻断并提示，请以实物条码为准；缺货登记后订单转缺货处理，后台可见。
+  </view>
+</view>

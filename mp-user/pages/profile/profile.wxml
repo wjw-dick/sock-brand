@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="login-card">
+    <view class="small" style="opacity: 0.7">尺码档案</view>
+    <view class="serif" style="font-size: 38rpx; margin-top: 8rpx">{{nickname || '孔雀鸟会员'}}</view>
+    <view class="small" style="opacity: 0.66; margin-top: 8rpx">记住脚长与鞋码，下次选码更准确</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">脚长（cm）</view>
+      <input class="input" type="digit" value="{{footLength}}" bindinput="onFoot" placeholder="如 24.5" />
+    </view>
+    <view class="field">
+      <view class="field-label">日常鞋码</view>
+      <input class="input" type="number" value="{{shoeSize}}" bindinput="onShoe" placeholder="如 39" />
+    </view>
+    <view class="btn btn-primary btn-block" bindtap="save" style="margin-top: 10rpx">{{saving ? '保存中…' : '保存档案'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="small muted" style="line-height: 1.9">
+      量脚长：赤脚站立，取脚跟到最长脚趾的直线距离。脚长介于两码之间时，日常穿着建议选大一码；婴童袜按年龄与脚长双维度推荐，36 个月及以下执行 GB 31701 A 类。
+    </view>
+  </view>
+</view>

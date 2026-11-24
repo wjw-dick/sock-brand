@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="login-head">
+    <image class="brand-logo" src="../../images/brand-logo.png" mode="heightFix" />
+    <view class="sub">SUPPLIER · PURCHASE ORDER</view>
+  </view>
+
+  <view class="login-visual">
+    <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=spools%20of%20cotton%20and%20wool%20yarn%20in%20warm%20neutral%20tones%2C%20textile%20supply%20warehouse%2C%20soft%20window%20light&image_size=landscape_4_3" mode="aspectFill" />
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">供应商账号</view>
+      <input class="input" value="{{account}}" bindinput="onAccount" placeholder="supplier" />
+    </view>
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input class="input" password value="{{password}}" bindinput="onPassword" placeholder="123456" />
+    </view>
+    <view class="btn btn-primary btn-block" bindtap="login">{{loading ? '登录中…' : '进入供应商工作台'}}</view>
+    <view class="small muted" style="margin-top: 20rpx; line-height: 1.8">
+      演示账号 supplier / 123456。仅可见自己的供货单、对账与结算数据；资质过期将阻断接单。
+    </view>
+  </view>
+</view>

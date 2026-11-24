@@ -1,0 +1,16 @@
+.para {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 20rpx 0 8rpx;
+}
+
+.para:first-child {
+  margin-top: 0;
+}
+
+.text {
+  font-size: 24rpx;
+  line-height: 1.9;
+  color: #4f4740;
+  margin-bottom: 12rpx;
+}

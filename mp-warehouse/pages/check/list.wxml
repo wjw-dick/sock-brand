@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 8rpx 0 6rpx">库存盘点</view>
+  <view class="sub" style="margin-bottom: 22rpx">STOCKTAKE · DIFFERENCE</view>
+
+  <view class="notice" style="margin-bottom: 20rpx">
+    盘点单由租户后台创建，仓储端可查看盘点进度与差异数量；差异审批通过后库存自动调整。
+  </view>
+
+  <view class="between" style="margin-bottom: 16rpx">
+    <view class="small muted">共 {{total}} 张盘点单</view>
+    <view class="small muted" bindtap="load">刷新</view>
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取盘点单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无盘点单</view>
+    <view>后台创建盘点后会自动同步到这里</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.checkNo}}</view>
+      <view class="tag {{item.status === 'SUBMITTED' ? 'tag-warm' : item.status === 'APPROVED' || item.status === 'FINISHED' ? 'tag-success' : ''}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin: 8rpx 0 12rpx">{{item.checkType}} · {{item.createdAt}}</view>
+    <view class="between">
+      <view class="small muted">创建人 {{item.creator}}</view>
+      <view class="small" style="color: {{item.diffCount > 0 ? '#b4483c' : '#3e7a5c'}}">差异 {{item.diffCount}} 项</view>
+    </view>
+  </view>
+</view>

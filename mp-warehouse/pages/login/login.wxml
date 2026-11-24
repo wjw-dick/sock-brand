@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="login-head">
+    <image class="brand-logo" src="../../images/brand-logo.png" mode="heightFix" />
+    <view class="sub">WAREHOUSE · PICK · PACK · QC</view>
+  </view>
+
+  <view class="login-visual">
+    <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=neat%20sock%20warehouse%20shelves%20with%20kraft%20boxes%2C%20warm%20industrial%20lighting%2C%20logistics%20documentary%20photography&image_size=landscape_4_3" mode="aspectFill" />
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">员工账号</view>
+      <input class="input" value="{{account}}" bindinput="onAccount" placeholder="warehouse" />
+    </view>
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input class="input" password value="{{password}}" bindinput="onPassword" placeholder="123456" />
+    </view>
+    <view class="btn btn-primary btn-block" bindtap="login">{{loading ? '登录中…' : '进入仓储工作台'}}</view>
+    <view class="small muted" style="margin-top: 20rpx; line-height: 1.8">
+      演示账号 warehouse / 123456（角色 WAREHOUSE）。仅可见所属仓库的拣货、打包、退货与盘点数据。
+    </view>
+  </view>
+</view>

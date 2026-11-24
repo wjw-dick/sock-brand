@@ -1,0 +1,97 @@
+.slider {
+  height: 750rpx;
+}
+
+.thumb-strip {
+  padding: 16rpx 28rpx 0;
+}
+
+.title {
+  font-size: 42rpx;
+  line-height: 1.4;
+  margin-bottom: 8rpx;
+}
+
+.sub {
+  margin-bottom: 18rpx;
+}
+
+.dot {
+  display: inline-block;
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  vertical-align: -3rpx;
+  border: 2rpx solid #ffffff;
+  box-shadow: 0 0 0 1rpx #e8ded1;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  border: 1rpx solid #e8ded1;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 64rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  background: #f8f2ea;
+}
+
+.qty-num {
+  width: 70rpx;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.kv {
+  display: flex;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #efe6da;
+  font-size: 24rpx;
+}
+
+.kv:last-child {
+  border-bottom: none;
+}
+
+.kv .k {
+  width: 140rpx;
+  color: #8b8177;
+  flex: none;
+}
+
+.kv .v {
+  flex: 1;
+  color: #4f4740;
+  line-height: 1.7;
+}
+
+.body-text {
+  font-size: 24rpx;
+  line-height: 1.9;
+  color: #4f4740;
+}
+
+.fav {
+  width: 92rpx;
+  flex: none;
+  text-align: center;
+  color: #4f4740;
+}
+
+.fav-ico {
+  font-size: 40rpx;
+}
+
+.fav-ico.on {
+  color: #b4483c;
+}

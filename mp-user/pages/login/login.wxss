@@ -1,0 +1,31 @@
+.login {
+  padding-top: 40rpx;
+}
+
+.brand {
+  font-size: 38rpx;
+  letter-spacing: 4rpx;
+}
+
+.headline {
+  font-size: 56rpx;
+  margin: 30rpx 0 12rpx;
+}
+
+.lead {
+  line-height: 1.8;
+  margin-bottom: 26rpx;
+}
+
+.login-img {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.tip {
+  text-align: center;
+  margin-top: 22rpx;
+  line-height: 1.8;
+}

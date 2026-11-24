@@ -1,0 +1,13 @@
+.hero-card {
+  background: #26221e;
+  color: #f7efe4;
+  border-radius: 22rpx;
+  padding: 30rpx 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}

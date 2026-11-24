@@ -1,0 +1,31 @@
+<view class="search-bar">
+  <input class="input" value="{{keyword}}" placeholder="搜索款号 / 材质 / 场景" confirm-type="search" bindinput="onKeyword" bindconfirm="doSearch" />
+  <view class="search-btn" bindtap="doSearch">搜索</view>
+  <view class="clear" wx:if="{{keyword}}" bindtap="clearSearch">清空</view>
+</view>
+
+<view class="container">
+  <view class="notice" style="margin-bottom: 20rpx">
+    按款号、材质或场景快速找款；可售量按零售渠道实时计算，缺码时会提示相邻尺码。
+  </view>
+
+  <view class="small muted" style="margin-bottom: 16rpx">共 {{total}} 款</view>
+
+  <view class="product-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail" style="display: flex; margin-bottom: 20rpx">
+    <image class="thumb" src="{{item.image}}" mode="aspectFill" style="width: 220rpx; height: 260rpx; flex: none" />
+    <view style="flex: 1; min-width: 0; padding: 20rpx">
+      <view style="font-size: 28rpx; line-height: 1.45">{{item.name}}</view>
+      <view class="small muted" style="margin: 8rpx 0 14rpx">{{item.meta}}</view>
+      <view class="price"><text class="unit">¥</text>{{item.price}}<text class="small muted" style="margin-left: 8rpx">起</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">没有找到相关款式</view>
+    <view>试试搜索「棉」「运动」或直接浏览全部</view>
+  </view>
+  <view wx:if="{{!loading && list.length && !hasMore}}" class="small muted" style="text-align:center;padding:20rpx 0 40rpx">已经到底了</view>
+
+  <view class="tab-space"></view>
+</view>

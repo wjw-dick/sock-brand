@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="serif" style="font-size: 40rpx; margin: 8rpx 0 6rpx">结算对账</view>
+  <view class="sub" style="margin-bottom: 22rpx">STATEMENT · CONFIRM</view>
+
+  <view class="notice" style="margin-bottom: 20rpx">
+    结算单由总部按账期生成；确认后进入打款，驳回或差异请联系运营核对佣金明细。
+  </view>
+
+  <view wx:if="{{loading && !list.length}}" class="empty">正在读取结算单…</view>
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    <view class="empty-title">暂无结算单</view>
+    <view>待结算佣金生成后会自动出现</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="between">
+      <view class="serif" style="font-size: 30rpx">{{item.settlementNo}}</view>
+      <view class="tag {{item.status === 'CONFIRMED' || item.status === 'PAID' ? 'tag-success' : 'tag-warm'}}">{{item.statusText}}</view>
+    </view>
+    <view class="small muted" style="margin: 8rpx 0 14rpx">账期 {{item.period}} · 创建 {{item.createdAt}}</view>
+    <view class="between">
+      <view>
+        <view class="small muted">结算金额</view>
+        <view class="price" style="font-size: 36rpx">¥{{item.amount}}</view>
+      </view>
+      <view class="btn btn-primary btn-sm" wx:if="{{item.status === 'PENDING'}}" data-id="{{item.id}}" bindtap="confirm">确认对账</view>
+      <view class="small muted" wx:else>确认时间 {{item.confirmedAt}}</view>
+    </view>
+  </view>
+</view>
